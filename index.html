@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Visualizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>CPU Scheduling Visualizer</h1>
+          <p>Build a process set, choose an algorithm, and inspect the Gantt chart.</p>
+        </div>
+        <button id="demoBtn" type="button">Demo Processes</button>
+      </header>
+
+      <section class="controls" aria-label="Scheduler controls">
+        <label>
+          Algorithm
+          <select id="algorithmSelect">
+            <option value="fcfs">FCFS</option>
+            <option value="sjf">SJF (Non-preemptive)</option>
+            <option value="srtf">SRTF (Preemptive SJF)</option>
+            <option value="priority">Priority (Non-preemptive)</option>
+            <option value="priority-preemptive">Priority (Preemptive)</option>
+            <option value="rr">Round Robin</option>
+            <option value="mlq">Multilevel Queue</option>
+            <option value="mlfq">Multilevel Feedback Queue</option>
+          </select>
+        </label>
+
+        <label id="quantumField" class="hidden">
+          Time Quantum
+          <input id="quantumInput" type="number" min="1" value="2" />
+        </label>
+
+        <label id="priorityOrderField">
+          Priority Rule
+          <select id="priorityOrder">
+            <option value="low">Lower number = higher priority</option>
+            <option value="high">Higher number = higher priority</option>
+          </select>
+        </label>
+
+        <button id="addProcessBtn" type="button">Add Process</button>
+        <button id="runBtn" type="button">Run</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Processes</h2>
+          <span id="inputHint">Arrival time and burst time are required.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Arrival</th>
+                <th>Burst</th>
+                <th class="priority-col" id="priorityHeader">Priority</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="processBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Gantt Chart</h2>
+          <span id="summaryText">Run an algorithm to see results.</span>
+        </div>
+        <div id="gantt" class="gantt empty">No schedule yet</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Metrics</h2>
+          <span id="averageText"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Completion</th>
+                <th>Turnaround</th>
+                <th>Waiting</th>
+                <th>Response</th>
+              </tr>
+            </thead>
+            <tbody id="metricsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
