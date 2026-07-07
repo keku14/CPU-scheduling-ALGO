@@ -41,17 +41,6 @@ run-localhost.bat
 
 After running it, open the localhost link printed in the terminal.
 
-## Hosting on GitHub Pages
-
-1. Push this project to a GitHub repository.
-2. Go to the repository settings.
-3. Open the Pages section.
-4. Select the root folder as the source.
-5. Save the settings and wait for GitHub to publish the site.
-
-## Note About C++
-
-GitHub Pages only runs static frontend files in the browser, so the live visualizer uses JavaScript for the actual UI calculations. The `algorithms.cpp` file is included as a C++ reference version of the scheduling logic.
 
 ## Files
 
