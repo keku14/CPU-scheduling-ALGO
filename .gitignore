@@ -1,0 +1,39 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# C/C++ build output
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+build/
+dist/
+
+# Local environment files
+.env
+.env.*
+
+# Python cache, if local server/tools create any
+__pycache__/
+*.py[cod]
+
+# Node dependencies, if added later
+node_modules/
